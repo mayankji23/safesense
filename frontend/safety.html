@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Women Safety - SafeSense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sidebar-overlay"></div>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand"><a href="index.html"><div class="sidebar-brand-icon">S</div><div><div class="sidebar-brand-name" data-lang="brand_name">SAFESENSE</div><div class="sidebar-brand-sub">AI Security System</div></div></a></div>
+      <div class="sidebar-status"><span class="dot"></span> System Operational</div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section"><div class="sidebar-section-label" data-lang="sec_operations">Operations</div>
+          <a href="index.html" class="sidebar-link"><span class="sidebar-link-icon">&#9673;</span> <span data-lang="nav_command">Command Center</span></a>
+          <a href="monitor.html" class="sidebar-link"><span class="sidebar-link-icon">&#9678;</span> <span data-lang="nav_monitor">Live Monitor</span></a>
+          <a href="alerts.html" class="sidebar-link"><span class="sidebar-link-icon">&#9888;</span> <span data-lang="nav_alerts">Alerts</span></a>
+        </div><div class="sidebar-divider"></div>
+        <div class="sidebar-section"><div class="sidebar-section-label" data-lang="sec_analysis">Analysis</div>
+          <a href="upload.html" class="sidebar-link"><span class="sidebar-link-icon">&#8593;</span> <span data-lang="nav_upload">Upload Analysis</span></a>
+          <a href="dashboard.html" class="sidebar-link"><span class="sidebar-link-icon">&#9635;</span> <span data-lang="nav_dashboard">Dashboard</span></a>
+        </div><div class="sidebar-divider"></div>
+        <div class="sidebar-section"><div class="sidebar-section-label" data-lang="sec_safety">Safety</div>
+          <a href="safety.html" class="sidebar-link active"><span class="sidebar-link-icon">&#9830;</span> <span data-lang="nav_safety">Women Safety</span></a>
+          <a href="settings.html" class="sidebar-link"><span class="sidebar-link-icon">&#9881;</span> <span data-lang="nav_settings">Settings</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-footer" id="sidebar-auth-area"></div>
+    </aside>
+    <main class="main-area">
+      <div class="topbar">
+        <div class="topbar-left"><button class="mobile-menu-btn" id="mobile-menu-btn">&#9776;</button><span class="topbar-title">SAFESENSE</span><span class="topbar-sep">/</span><span class="topbar-page">WOMEN SAFETY</span></div>
+        <div class="topbar-right"><span id="topbar-clock" class="topbar-clock"></span></div>
+      </div>
+      <div class="main-container">
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:0.75rem;margin-bottom:0.75rem;">
+          <div class="panel" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem 2rem;">
+            <button class="sos-btn" id="sos-btn">SOS</button>
+            <div style="margin-top:0.65rem;font-size:0.62rem;color:var(--text-3);text-align:center;">Press to send emergency alert</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;">
+            <div class="stat-card"><div class="label">Audio Monitor</div><div id="audio-status" style="margin-top:0.35rem;"><span class="status-indicator"><span class="status-dot neutral"></span> INACTIVE</span></div><div style="height:6px;background:rgba(255,255,255,0.08);border-radius:3px;margin-top:0.4rem;overflow:hidden;"><div id="audio-level-bar" style="height:100%;width:0%;background:#3b82f6;transition:width 0.2s;"></div></div><button id="toggle-audio-btn" class="btn btn-primary" style="margin-top:0.4rem;padding:4px 10px;font-size:0.72rem;">Start Listening</button><div class="stat-sub">Loudness monitor (mic)</div></div>
+            <div class="stat-card"><div class="label">GPS Location</div><div id="gps-status" style="margin-top:0.35rem;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-2);">Not available</div><div style="margin-top:0.25rem;"><a id="maps-link" href="#" target="_blank" rel="noopener" style="display:none;font-size:0.72rem;">Open in Maps &#8594;</a></div><div class="stat-sub">Current coordinates</div></div>
+            <div class="stat-card"><div class="label">Alert Status</div><div id="alert-status" style="margin-top:0.35rem;"><span class="status-indicator"><span class="status-dot neutral"></span> STANDBY</span></div><div class="stat-sub">SOS dispatch status</div></div>
+          </div>
+        </div>
+        <div class="panel" style="margin-bottom:0.75rem;">
+          <div class="panel-header"><h3>Emergency Contacts</h3></div>
+          <div class="panel-body">
+            <div style="display:flex;gap:0.5rem;margin-bottom:0.65rem;flex-wrap:wrap;">
+              <input type="text" id="contact-name" class="form-input" placeholder="Contact name" style="flex:1;min-width:120px;">
+              <input type="tel" id="contact-phone" class="form-input" placeholder="+91XXXXXXXXXX" style="flex:1;min-width:150px;">
+              <button class="btn btn-primary" id="add-contact-btn">Add</button>
+            </div>
+            <div id="contacts-list"></div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="panel"><div class="panel-body" style="padding:0.75rem;"><h4 style="margin-bottom:0.3rem;">Scream Detection</h4><p style="font-size:0.68rem;color:var(--text-3);line-height:1.5;">Microphone loudness monitor. Auto-triggers SOS on sustained loud sounds (heuristic — enable with Start Listening).</p></div></div>
+          <div class="panel"><div class="panel-body" style="padding:0.75rem;"><h4 style="margin-bottom:0.3rem;">Shake to Alert</h4><p style="font-size:0.68rem;color:var(--text-3);line-height:1.5;">Shake device 3 times rapidly to trigger emergency SOS silently.</p></div></div>
+          <div class="panel"><div class="panel-body" style="padding:0.75rem;"><h4 style="margin-bottom:0.3rem;">Location Sharing</h4><p style="font-size:0.68rem;color:var(--text-3);line-height:1.5;">Shares GPS coordinates via Google Maps link in SMS alert.</p></div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+  <script src="js/safety.js"></script>
+  <script src="js/lang.js"></script>
+</body>
+</html>

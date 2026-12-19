@@ -1,0 +1,24 @@
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.4.2
+pydantic-settings>=2.0.0
+email-validator>=2.0.0
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+bcrypt==4.0.1  # pinned: passlib 1.7.4 is incompatible with bcrypt>=4.1 (500 on login)
+python-multipart>=0.0.6
+websockets>=12.0
+numpy>=1.24.0
+opencv-python-headless>=4.8.0
+pillow>=10.0.0
+motor>=3.3.0
+pymongo>=4.5.0
+# ML dependencies
+ultralytics>=8.0.0
+scipy>=1.11.0
+# YAMNet's TensorFlow stack lives in requirements-ml.txt (optional): it is
+# heavy and version-sensitive, and the app runs correctly without it —
+# audio detection then uses the built-in DSP fallback instead of YAMNet.
+# Optional: real SMS alerts (gracefully simulated if not installed/configured)
+twilio>=8.0.0
+requests>=2.31.0  # SMS via Fast2SMS (+ general HTTP)

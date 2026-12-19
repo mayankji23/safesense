@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Monitor - SafeSense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sidebar-overlay"></div>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand"><a href="index.html"><div class="sidebar-brand-icon">S</div><div><div class="sidebar-brand-name" data-lang="brand_name">SAFESENSE</div><div class="sidebar-brand-sub">AI Security System</div></div></a></div>
+      <div class="sidebar-status"><span class="dot"></span> System Operational</div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section"><div class="sidebar-section-label" data-lang="sec_operations">Operations</div>
+          <a href="index.html" class="sidebar-link"><span class="sidebar-link-icon">&#9673;</span> <span data-lang="nav_command">Command Center</span></a>
+          <a href="monitor.html" class="sidebar-link active"><span class="sidebar-link-icon">&#9678;</span> <span data-lang="nav_monitor">Live Monitor</span></a>
+          <a href="alerts.html" class="sidebar-link"><span class="sidebar-link-icon">&#9888;</span> <span data-lang="nav_alerts">Alerts</span></a>
+        </div><div class="sidebar-divider"></div>
+        <div class="sidebar-section"><div class="sidebar-section-label" data-lang="sec_analysis">Analysis</div>
+          <a href="upload.html" class="sidebar-link"><span class="sidebar-link-icon">&#8593;</span> <span data-lang="nav_upload">Upload Analysis</span></a>
+          <a href="dashboard.html" class="sidebar-link"><span class="sidebar-link-icon">&#9635;</span> <span data-lang="nav_dashboard">Dashboard</span></a>
+        </div><div class="sidebar-divider"></div>
+        <div class="sidebar-section"><div class="sidebar-section-label" data-lang="sec_safety">Safety</div>
+          <a href="safety.html" class="sidebar-link"><span class="sidebar-link-icon">&#9830;</span> <span data-lang="nav_safety">Women Safety</span></a>
+          <a href="settings.html" class="sidebar-link"><span class="sidebar-link-icon">&#9881;</span> <span data-lang="nav_settings">Settings</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-footer" id="sidebar-auth-area"></div>
+    </aside>
+
+    <main class="main-area">
+      <div class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn">&#9776;</button>
+          <span class="topbar-title">SAFESENSE</span><span class="topbar-sep">/</span><span class="topbar-page">LIVE MONITOR</span>
+        </div>
+        <div class="topbar-right">
+          <div style="display:flex;align-items:center;gap:0.35rem;">
+            <span class="status-dot warning" id="stream-status-dot"></span>
+            <span id="stream-status-text" style="font-size:0.62rem;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-3);">STANDBY</span>
+          </div>
+          <span id="topbar-clock" class="topbar-clock"></span>
+        </div>
+      </div>
+
+      <div class="main-container">
+
+        <!-- Controls -->
+        <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem;">
+          <button class="btn btn-primary" id="btn-start-stream">Start Monitoring</button>
+          <button class="btn btn-danger" id="btn-stop-stream" style="display:none;">Stop</button>
+        </div>
+
+        <!-- Video + Threat Gauge -->
+        <div style="display:grid; grid-template-columns:2fr 1fr; gap:0.75rem; margin-bottom:0.75rem;">
+
+          <!-- Video Feed -->
+          <div class="panel">
+            <div class="panel-header"><h3>Video Feed</h3><span class="badge badge-neutral" id="severity-badge">NORMAL</span></div>
+            <div class="panel-body" style="padding:0;">
+              <div class="media-viewport" style="border-radius:0;border:none;">
+                <video id="webcam-feed" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;"></video>
+                <canvas id="overlay-canvas" style="position:absolute;inset:0;z-index:5;width:100%;height:100%;"></canvas>
+                <div class="viewport-overlay">
+                  <span class="live-tag" style="display:none;" id="live-tag"><span class="dot"></span> LIVE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Threat Meter -->
+          <div class="panel">
+            <div class="panel-header"><h3>Threat Level</h3></div>
+            <div class="panel-body">
+              <div class="threat-meter">
+                <div class="gauge-circle" id="gauge-circle-ring" style="border:2px solid var(--border);">
+                  <div class="gauge-inner">
+                    <div class="gauge-value" id="gauge-score-value" style="color:var(--green);">0%</div>
+                    <div class="gauge-label">THREAT</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scores -->
+              <div style="margin-top:0.5rem;">
+                <div class="score-row">
+                  <span class="label">VIDEO</span>
+                  <div class="progress-bar"><div class="progress-fill" id="video-score-bar" style="width:0%;"></div></div>
+                  <span class="score-val" id="video-score-text">0%</span>
+                </div>
+                <div class="score-row">
+                  <span class="label">AUDIO</span>
+                  <div class="progress-bar"><div class="progress-fill amber" id="audio-score-bar" style="width:0%;"></div></div>
+                  <span class="score-val" id="audio-score-text">0%</span>
+                </div>
+              </div>
+
+              <!-- Detected Classes -->
+              <div style="margin-top:0.5rem;border-top:1px solid var(--border);padding-top:0.5rem;">
+                <div class="label" style="margin-bottom:0.35rem;">Detected Classes</div>
+                <div id="detected-classes-list" style="font-size:0.72rem;color:var(--text-3);">None</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audio Spectrum -->
+        <div class="panel" style="margin-bottom:0.75rem;">
+          <div class="panel-header"><h3>Audio Spectrum</h3><span class="label">16 kHz</span></div>
+          <div class="panel-body" style="padding:0.5rem;">
+            <canvas id="audio-wave-canvas" width="600" height="60" style="width:100%;height:60px;display:block;"></canvas>
+          </div>
+        </div>
+
+        <!-- CCTV Panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3>CCTV / IP Camera</h3>
+            <span id="cctv-status-badge" style="font-size:0.62rem;font-weight:600;color:var(--text-3);text-transform:uppercase;">Disconnected</span>
+          </div>
+          <div class="panel-body">
+            <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.65rem;flex-wrap:wrap;">
+              <input type="text" id="cctv-url" class="form-input" placeholder="rtsp://username:password@ip:port/stream" style="flex:1;min-width:200px;">
+              <button class="btn btn-primary" id="btn-connect-cctv">Connect</button>
+              <button class="btn btn-danger" id="btn-disconnect-cctv" style="display:none;">Disconnect</button>
+            </div>
+            <div style="display:flex;gap:0.35rem;margin-bottom:0.65rem;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-outline cctv-preset" data-url="0">Local Webcam</button>
+              <button class="btn btn-sm btn-outline cctv-preset" data-url="1">USB Camera</button>
+              <button class="btn btn-sm btn-outline cctv-preset" data-url="rtsp://admin:admin@192.168.1.64:554/Streaming/Channels/101">Hikvision</button>
+              <button class="btn btn-sm btn-outline cctv-preset" data-url="rtsp://admin:admin@192.168.1.108:554/cam/realmonitor?channel=1">Dahua</button>
+            </div>
+            <div id="cctv-feed-container" style="display:none;">
+              <div style="position:relative;margin-bottom:0.5rem;">
+                <img id="cctv-frame" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);" alt="CCTV Feed">
+                <div style="position:absolute;top:0.4rem;left:0.4rem;display:flex;gap:0.3rem;">
+                  <span class="badge badge-safe" id="cctv-severity-badge">NORMAL</span>
+                  <span class="badge badge-neutral" id="cctv-score-badge">0%</span>
+                </div>
+              </div>
+              <div class="grid-4">
+                <div class="stat-card" style="padding:0.5rem 0.65rem;"><div class="label">Frames</div><div class="mono" id="cctv-frames" style="font-size:0.85rem;">0</div></div>
+                <div class="stat-card" style="padding:0.5rem 0.65rem;"><div class="label">Persons</div><div class="mono" id="cctv-persons" style="font-size:0.85rem;">0</div></div>
+                <div class="stat-card" style="padding:0.5rem 0.65rem;"><div class="label">Threats</div><div class="mono" id="cctv-threats" style="font-size:0.85rem;">0</div></div>
+                <div class="stat-card" style="padding:0.5rem 0.65rem;"><div class="label">Latency</div><div class="mono" id="cctv-latency" style="font-size:0.85rem;">--</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+  <script src="js/stream.js"></script>
+  <script src="js/cctv.js"></script>
+  <script src="js/lang.js"></script>
+</body>
+</html>

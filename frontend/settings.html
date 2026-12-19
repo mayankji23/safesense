@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - SafeSense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sidebar-overlay"></div>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand"><a href="index.html"><div class="sidebar-brand-icon">S</div><div><div class="sidebar-brand-name" data-lang="brand_name">SAFESENSE</div><div class="sidebar-brand-sub">AI Security System</div></div></a></div>
+      <div class="sidebar-status"><span class="dot"></span> System Operational</div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section"><div class="sidebar-section-label" data-lang="sec_operations">Operations</div>
+          <a href="index.html" class="sidebar-link"><span class="sidebar-link-icon">&#9673;</span> <span data-lang="nav_command">Command Center</span></a>
+          <a href="monitor.html" class="sidebar-link"><span class="sidebar-link-icon">&#9678;</span> <span data-lang="nav_monitor">Live Monitor</span></a>
+          <a href="alerts.html" class="sidebar-link"><span class="sidebar-link-icon">&#9888;</span> <span data-lang="nav_alerts">Alerts</span></a>
+        </div><div class="sidebar-divider"></div>
+        <div class="sidebar-section"><div class="sidebar-section-label" data-lang="sec_analysis">Analysis</div>
+          <a href="upload.html" class="sidebar-link"><span class="sidebar-link-icon">&#8593;</span> <span data-lang="nav_upload">Upload Analysis</span></a>
+          <a href="dashboard.html" class="sidebar-link"><span class="sidebar-link-icon">&#9635;</span> <span data-lang="nav_dashboard">Dashboard</span></a>
+        </div><div class="sidebar-divider"></div>
+        <div class="sidebar-section"><div class="sidebar-section-label" data-lang="sec_safety">Safety</div>
+          <a href="safety.html" class="sidebar-link"><span class="sidebar-link-icon">&#9830;</span> <span data-lang="nav_safety">Women Safety</span></a>
+          <a href="settings.html" class="sidebar-link active"><span class="sidebar-link-icon">&#9881;</span> <span data-lang="nav_settings">Settings</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-footer" id="sidebar-auth-area"></div>
+    </aside>
+    <main class="main-area">
+      <div class="topbar">
+        <div class="topbar-left"><button class="mobile-menu-btn" id="mobile-menu-btn">&#9776;</button><span class="topbar-title">SAFESENSE</span><span class="topbar-sep">/</span><span class="topbar-page">CONFIGURATION</span></div>
+        <div class="topbar-right"><span id="topbar-clock" class="topbar-clock"></span></div>
+      </div>
+      <div class="main-container">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header"><h3>Fusion Calibration</h3></div>
+            <div class="panel-body">
+              <div class="form-group">
+                <label class="form-label">Video Weight</label>
+                <div style="display:flex;align-items:center;gap:0.5rem;"><input type="range" id="video-weight" min="0" max="1" step="0.05" value="0.60" style="flex:1;accent-color:var(--accent);"><span class="mono" id="val-v-weight" style="font-size:0.78rem;width:35px;text-align:right;">0.60</span></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Audio Weight</label>
+                <div style="display:flex;align-items:center;gap:0.5rem;"><input type="range" id="audio-weight" min="0" max="1" step="0.05" value="0.40" style="flex:1;accent-color:var(--accent);"><span class="mono" id="val-a-weight" style="font-size:0.78rem;width:35px;text-align:right;">0.40</span></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Alert Threshold</label>
+                <div style="display:flex;align-items:center;gap:0.5rem;"><input type="range" id="alert-threshold" min="0" max="1" step="0.05" value="0.70" style="flex:1;accent-color:var(--red);"><span class="mono" id="val-alert-thresh" style="font-size:0.78rem;color:var(--red);width:35px;text-align:right;">0.70</span></div>
+              </div>
+              <div style="padding-top:0.5rem;border-top:1px solid var(--border);margin-top:0.25rem;">
+                <label style="display:flex;align-items:center;gap:0.4rem;font-size:0.75rem;color:var(--text-2);cursor:pointer;"><input type="checkbox" id="setting-auto-save" checked style="accent-color:var(--accent);"> Auto-save detection thumbnails</label>
+              </div>
+              <button class="btn btn-primary" id="btn-save-settings" style="margin-top:0.75rem;width:100%;">Save Settings</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h3>SMS Alerts</h3></div>
+            <div class="panel-body">
+              <div class="form-group"><label class="form-label">Recipient Phone</label><input type="tel" id="sms-phone" class="form-input" placeholder="+91XXXXXXXXXX"></div>
+              <div class="form-group"><label style="display:flex;align-items:center;gap:0.4rem;font-size:0.75rem;color:var(--text-2);cursor:pointer;"><input type="checkbox" id="sms-enabled" style="accent-color:var(--green);"> Enable SMS on CRITICAL/HIGH</label></div>
+              <div style="display:flex;gap:0.5rem;"><button class="btn btn-primary" id="btn-save-sms" style="flex:1;">Save SMS</button><button class="btn btn-outline" id="btn-test-sms" style="flex:1;">Test Alert</button></div>
+              <div id="sms-status" style="margin-top:0.5rem;font-size:0.68rem;color:var(--text-3);min-height:1.2rem;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+  <script>
+    var vs=document.getElementById('video-weight'),as2=document.getElementById('audio-weight'),ts=document.getElementById('alert-threshold');
+    var vd=document.getElementById('val-v-weight'),ad=document.getElementById('val-a-weight'),td=document.getElementById('val-alert-thresh');
+    vs.addEventListener('input',function(){var v=parseFloat(vs.value),a=Math.round((1-v)*100)/100;as2.value=a;vd.textContent=v.toFixed(2);ad.textContent=a.toFixed(2);});
+    as2.addEventListener('input',function(){var a=parseFloat(as2.value),v=Math.round((1-a)*100)/100;vs.value=v;ad.textContent=a.toFixed(2);vd.textContent=v.toFixed(2);});
+    ts.addEventListener('input',function(){td.textContent=parseFloat(ts.value).toFixed(2);});
+    document.getElementById('btn-save-settings').addEventListener('click',function(){
+      var s={video_weight:parseFloat(vs.value),audio_weight:parseFloat(as2.value),alert_threshold:parseFloat(ts.value),auto_save:document.getElementById('setting-auto-save').checked};
+      localStorage.setItem('safesense_settings',JSON.stringify(s));showToast('Settings saved.','success');
+    });
+    var saved=localStorage.getItem('safesense_settings');
+    if(saved){var s=JSON.parse(saved);if(s.video_weight!==undefined){vs.value=s.video_weight;vd.textContent=s.video_weight.toFixed(2);}if(s.audio_weight!==undefined){as2.value=s.audio_weight;ad.textContent=s.audio_weight.toFixed(2);}if(s.alert_threshold!==undefined){ts.value=s.alert_threshold;td.textContent=s.alert_threshold.toFixed(2);}if(s.auto_save!==undefined)document.getElementById('setting-auto-save').checked=s.auto_save;}
+    var sc=localStorage.getItem('safesense_sms');if(sc){var c=JSON.parse(sc);document.getElementById('sms-phone').value=c.phone||'';document.getElementById('sms-enabled').checked=c.enabled||false;}
+    document.getElementById('btn-save-sms').addEventListener('click',function(){
+      var ph=document.getElementById('sms-phone').value,en=document.getElementById('sms-enabled').checked,st=document.getElementById('sms-status');
+      fetch(API_BASE_URL+'/safety/sms-config',{method:'POST',headers:{'Content-Type':'application/json',...authHeaders()},body:JSON.stringify({phone_number:ph,enabled:en})})
+      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status+' — log in first');return r.json();})
+      .then(function(d){
+        localStorage.setItem('safesense_sms',JSON.stringify({phone:ph,enabled:en}));
+        var prov=d.provider||'simulated';
+        st.textContent='Configured. SMS provider: '+(prov==='simulated'?'none (simulated mode)':prov);
+        st.style.color=prov==='simulated'?'var(--amber)':'var(--green)';
+        showToast('SMS settings saved.','success');
+      })
+      .catch(function(e){st.textContent='Error: '+e.message;st.style.color='var(--red)';});
+    });
+    document.getElementById('btn-test-sms').addEventListener('click',function(){
+      var st=document.getElementById('sms-status');
+      fetch(API_BASE_URL+'/safety/send-alert',{method:'POST',headers:{'Content-Type':'application/json',...authHeaders()},body:JSON.stringify({severity:'TEST',combined_score:0.85,detected_classes:['test'],timestamp:new Date().toISOString()})})
+      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status+' — log in first');return r.json();})
+      .then(function(d){
+        var res=d.result||{};
+        if(d.status==='sent'){st.textContent='Test SMS sent via '+(res.details&&res.details[0]&&res.details[0].provider||'provider')+'.';st.style.color='var(--green)';showToast('Test SMS delivered.','success');}
+        else if(d.status==='simulated'){st.textContent='Test simulated — no SMS provider configured. Nothing was delivered.';st.style.color='var(--amber)';showToast('Simulated: connect Fast2SMS for real delivery.','warning');}
+        else if(d.status==='rate_limited'){st.textContent='Rate limited — wait 30s between test alerts.';st.style.color='var(--amber)';showToast('Rate limited.','warning');}
+        else if(d.status==='disabled'){st.textContent='SMS alerts are disabled — enable and save first.';st.style.color='var(--amber)';showToast('Enable SMS alerts first.','warning');}
+        else{var err=(res.details&&res.details[0]&&res.details[0].error)||'unknown error';st.textContent='Failed: '+err;st.style.color='var(--red)';showToast('Test SMS failed: '+err,'danger');}
+      })
+      .catch(function(e){st.textContent='Failed: '+e.message;st.style.color='var(--red)';});
+    });
+  </script>
+  <script src="js/lang.js"></script>
+</body>
+</html>

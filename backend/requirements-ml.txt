@@ -1,0 +1,10 @@
+# Optional: YAMNet audio model (TensorFlow). NOT required to run SafeSense.
+# Without these, the audio detector uses the built-in DSP fallback, which
+# still detects screams/shouts by signal energy — video detection (YOLOv8),
+# fusion, alerts and the UI are unaffected.
+# Note: TensorFlow wheels exist only for specific Python versions
+# (2.13-2.15 -> Python 3.9-3.11). If this install fails on your Python,
+# skip it — install backend/requirements.txt only.
+tensorflow>=2.13.0
+tensorflow-hub>=0.14.0
+librosa>=0.10.0

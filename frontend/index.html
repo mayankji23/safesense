@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Command Center - SafeSense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sidebar-overlay"></div>
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <a href="index.html">
+          <div class="sidebar-brand-icon">S</div>
+          <div>
+            <div class="sidebar-brand-name" data-lang="brand_name">SAFESENSE</div>
+            <div class="sidebar-brand-sub">AI Security System</div>
+          </div>
+        </a>
+      </div>
+      <div class="sidebar-status"><span class="dot"></span> System Operational</div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">
+          <div class="sidebar-section-label" data-lang="sec_operations">Operations</div>
+          <a href="index.html" class="sidebar-link active"><span class="sidebar-link-icon">&#9673;</span> <span data-lang="nav_command">Command Center</span></a>
+          <a href="monitor.html" class="sidebar-link"><span class="sidebar-link-icon">&#9678;</span> <span data-lang="nav_monitor">Live Monitor</span></a>
+          <a href="alerts.html" class="sidebar-link"><span class="sidebar-link-icon">&#9888;</span> <span data-lang="nav_alerts">Alerts</span></a>
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-label" data-lang="sec_analysis">Analysis</div>
+          <a href="upload.html" class="sidebar-link"><span class="sidebar-link-icon">&#8593;</span> <span data-lang="nav_upload">Upload Analysis</span></a>
+          <a href="dashboard.html" class="sidebar-link"><span class="sidebar-link-icon">&#9635;</span> <span data-lang="nav_dashboard">Dashboard</span></a>
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-label" data-lang="sec_safety">Safety</div>
+          <a href="safety.html" class="sidebar-link"><span class="sidebar-link-icon">&#9830;</span> <span data-lang="nav_safety">Women Safety</span></a>
+          <a href="settings.html" class="sidebar-link"><span class="sidebar-link-icon">&#9881;</span> <span data-lang="nav_settings">Settings</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-footer" id="sidebar-auth-area"></div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-area">
+      <div class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn">&#9776;</button>
+          <span class="topbar-title">SAFESENSE</span>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-page">COMMAND CENTER</span>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-status"><span class="dot"></span> SYSTEM OPERATIONAL</div>
+          <span id="topbar-clock" class="topbar-clock"></span>
+        </div>
+      </div>
+
+      <div class="main-container">
+
+        <!-- ROW 1: Camera + Threat Assessment (2:1 ratio) -->
+        <div style="display:grid; grid-template-columns:2fr 1fr; gap:0.75rem; margin-bottom:0.75rem;">
+
+          <!-- CAMERA FEED -->
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Live Camera</h3>
+              <div style="display:flex; gap:0.5rem; align-items:center;">
+                <span class="badge badge-neutral" id="cam-label">CAM 01</span>
+                <a href="monitor.html" class="btn btn-sm btn-outline">Open Monitor</a>
+              </div>
+            </div>
+            <div class="panel-body" style="padding:0;">
+              <div class="media-viewport" style="border-radius:0; border:none;">
+                <div class="no-signal" id="cam-placeholder">
+                  <div class="no-signal-icon">[  ]</div>
+                  <div>CAMERA FEED</div>
+                  <div style="font-size:0.65rem;">NO SIGNAL - Waiting for video stream...</div>
+                  <a href="monitor.html" class="btn btn-sm btn-primary" style="margin-top:0.5rem;">Start Monitoring</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- THREAT ASSESSMENT -->
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Threat Assessment</h3>
+              <span class="badge badge-safe" id="cc-severity">NORMAL</span>
+            </div>
+            <div class="panel-body">
+              <div class="threat-meter">
+                <div class="gauge-circle" id="gauge-circle-ring" style="border:2px solid var(--border);">
+                  <div class="gauge-inner">
+                    <div class="gauge-value" id="gauge-score-value" style="color:var(--green);">0%</div>
+                    <div class="gauge-label">THREAT</div>
+                  </div>
+                </div>
+                <div class="badge badge-safe" id="cc-threat-label" style="font-size:0.6rem;">NORMAL ACTIVITY</div>
+              </div>
+
+              <!-- Score Bars -->
+              <div style="margin-top:0.75rem; border-top:1px solid var(--border); padding-top:0.75rem;">
+                <div class="score-row">
+                  <span class="label">VIDEO</span>
+                  <div class="progress-bar"><div class="progress-fill" id="cc-vbar" style="width:0%;"></div></div>
+                  <span class="score-val" id="cc-vscore">0%</span>
+                </div>
+                <div class="score-row">
+                  <span class="label">AUDIO</span>
+                  <div class="progress-bar"><div class="progress-fill amber" id="cc-abar" style="width:0%;"></div></div>
+                  <span class="score-val" id="cc-ascore">0%</span>
+                </div>
+                <div class="score-row" style="margin-bottom:0;">
+                  <span class="label">FUSION</span>
+                  <div class="progress-bar" style="height:4px;"><div class="progress-fill green" id="cc-fbar" style="width:0%;"></div></div>
+                  <span class="score-val" id="cc-fscore" style="font-weight:600;color:var(--text-1);">0%</span>
+                </div>
+              </div>
+
+              <div style="margin-top:0.65rem; padding-top:0.5rem; border-top:1px solid var(--border); font-family:var(--font-mono); font-size:0.58rem; color:var(--text-3); display:flex; gap:1rem;">
+                <span>VID 60%</span><span>AUD 40%</span><span>THR 70%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 2: Sensor Status -->
+        <div class="grid-3" style="margin-bottom:0.75rem;">
+          <div class="sensor-card">
+            <div class="sensor-icon" style="background:var(--accent-dim); color:var(--accent);">V</div>
+            <div class="sensor-info">
+              <div class="sensor-name">Video Analysis</div>
+              <div class="sensor-model" id="sensor-video-model">…</div>
+            </div>
+            <div class="sensor-status" id="sensor-video" style="color:var(--green);">
+              <span class="status-dot online"></span> ACTIVE
+            </div>
+          </div>
+          <div class="sensor-card">
+            <div class="sensor-icon" style="background:var(--amber-dim); color:var(--amber);">A</div>
+            <div class="sensor-info">
+              <div class="sensor-name">Audio Analysis</div>
+              <div class="sensor-model" id="sensor-audio-model">…</div>
+            </div>
+            <div class="sensor-status" id="sensor-audio" style="color:var(--green);">
+              <span class="status-dot online"></span> ACTIVE
+            </div>
+          </div>
+          <div class="sensor-card">
+            <div class="sensor-icon" style="background:var(--green-dim); color:var(--green);">F</div>
+            <div class="sensor-info">
+              <div class="sensor-name">Multimodal Fusion</div>
+              <div class="sensor-model">Late Weighted</div>
+            </div>
+            <div class="sensor-status" id="sensor-fusion" style="color:var(--green);">
+              <span class="status-dot online"></span> ACTIVE
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 3: Stats -->
+        <div class="grid-4" style="margin-bottom:0.75rem;">
+          <div class="stat-card">
+            <div class="label">Total Incidents</div>
+            <div class="stat-value" id="cc-total" style="color:var(--text-1);">--</div>
+            <div class="stat-sub">All sources</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Active Threats</div>
+            <div class="stat-value" id="cc-active" style="color:var(--red);">--</div>
+            <div class="stat-sub">Unresolved</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Critical</div>
+            <div class="stat-value" id="cc-critical" style="color:var(--amber);">--</div>
+            <div class="stat-sub">Score &gt; 80%</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Resolved</div>
+            <div class="stat-value" id="cc-resolved" style="color:var(--green);">--</div>
+            <div class="stat-sub">Closed</div>
+          </div>
+        </div>
+
+        <!-- ROW 4: Detection Analysis + Recent Events -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+
+          <!-- Detection Analysis -->
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Detection Analysis</h3>
+              <span class="label-2 mono" id="cc-time"></span>
+            </div>
+            <div class="panel-body">
+              <div id="cc-detections" style="font-size:0.75rem; color:var(--text-2); margin-bottom:0.75rem;">
+                <div style="display:flex;align-items:center;gap:0.4rem;padding:0.25rem 0;">
+                  <span style="color:var(--green);font-size:0.68rem;">&#10003;</span> No active detections
+                </div>
+                <div style="display:flex;align-items:center;gap:0.4rem;padding:0.25rem 0;">
+                  <span style="color:var(--green);font-size:0.68rem;">&#10003;</span> Audio intensity normal
+                </div>
+                <div style="display:flex;align-items:center;gap:0.4rem;padding:0.25rem 0;">
+                  <span style="color:var(--green);font-size:0.68rem;">&#10003;</span> Fusion engine idle
+                </div>
+              </div>
+              <div style="border-top:1px solid var(--border);padding-top:0.6rem;">
+                <div class="label" style="margin-bottom:0.4rem;">System Health</div>
+                <div id="cc-health" style="font-size:0.68rem; color:var(--text-3); font-family:var(--font-mono); line-height:1.7;">
+                  Loading...
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Events -->
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Recent Events</h3>
+              <a href="alerts.html" class="btn btn-sm btn-outline">View All</a>
+            </div>
+            <div class="panel-body" style="padding:0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Severity</th>
+                    <th>Score</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="cc-events-body">
+                  <tr><td colspan="4" style="text-align:center;padding:1.25rem;color:var(--text-3);font-size:0.72rem;">Loading events...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      loadCC();
+      setInterval(loadCC, 5000);
+    });
+
+    function loadCC() {
+      // Analytics summary (auth-gated — shows placeholders when logged out)
+      fetch(API_BASE_URL + '/analytics/summary', { headers: authHeaders() })
+        .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(d) {
+          document.getElementById('cc-total').textContent = d.total_alerts;
+          document.getElementById('cc-active').textContent = d.active_alerts;
+          document.getElementById('cc-critical').textContent = d.severity_breakdown.CRITICAL;
+          document.getElementById('cc-resolved').textContent = d.resolved_alerts;
+
+          var vp = (d.avg_confidence.video * 100).toFixed(1);
+          var ap = (d.avg_confidence.audio * 100).toFixed(1);
+          var fp = (d.avg_confidence.fused * 100).toFixed(1);
+
+          document.getElementById('cc-vscore').textContent = vp + '%';
+          document.getElementById('cc-ascore').textContent = ap + '%';
+          document.getElementById('cc-fscore').textContent = fp + '%';
+          document.getElementById('cc-vbar').style.width = vp + '%';
+          document.getElementById('cc-abar').style.width = ap + '%';
+          document.getElementById('cc-fbar').style.width = fp + '%';
+
+          var fv = d.avg_confidence.fused;
+          var fb = document.getElementById('cc-fbar');
+          fb.className = 'progress-fill ' + (fv >= 0.7 ? 'red' : fv >= 0.45 ? 'amber' : 'green');
+
+          var gv = document.getElementById('gauge-score-value');
+          gv.textContent = fp + '%';
+          gv.style.color = fv >= 0.7 ? 'var(--red)' : fv >= 0.45 ? 'var(--amber)' : 'var(--green)';
+
+          var sev = document.getElementById('cc-severity');
+          var tl = document.getElementById('cc-threat-label');
+          if (d.active_alerts > 0 && d.severity_breakdown.CRITICAL > 0) {
+            sev.textContent = 'CRITICAL'; sev.className = 'badge badge-critical';
+            tl.textContent = 'THREAT DETECTED'; tl.className = 'badge badge-critical';
+          } else if (d.active_alerts > 0) {
+            sev.textContent = 'ACTIVE'; sev.className = 'badge badge-warning';
+            tl.textContent = 'ELEVATED'; tl.className = 'badge badge-warning';
+          } else {
+            sev.textContent = 'NORMAL'; sev.className = 'badge badge-safe';
+            tl.textContent = 'NORMAL ACTIVITY'; tl.className = 'badge badge-safe';
+          }
+
+          document.getElementById('cc-time').textContent = new Date().toLocaleTimeString('en-IN', {hour12: false});
+        })
+        .catch(function(e) {
+          console.error('CC fetch error:', e);
+          // Logged out or backend down: placeholders instead of "undefined"
+          ['cc-total', 'cc-active', 'cc-critical', 'cc-resolved'].forEach(function(id) {
+            document.getElementById(id).textContent = '—';
+          });
+          var sev = document.getElementById('cc-severity');
+          sev.textContent = 'LOGIN REQUIRED'; sev.className = 'badge badge-warning';
+        });
+
+      // Health
+      fetch('/health')
+        .then(function(r) { return r.json(); })
+        .then(function(h) {
+          document.getElementById('cc-health').innerHTML =
+            'DB: ' + h.database + '<br>' +
+            'Video: ' + h.models.video_detector + '<br>' +
+            'Audio: ' + h.models.audio_detector + '<br>' +
+            'Fusion: ' + h.models.fusion_engine;
+          // Sensor cards mirror /health — the UI can never claim a model
+          // (e.g. YAMNet) that the backend isn't actually running.
+          var svm = document.getElementById('sensor-video-model');
+          var sam = document.getElementById('sensor-audio-model');
+          if (svm && h.models.video_detector) svm.textContent = h.models.video_detector;
+          if (sam && h.models.audio_detector) sam.textContent = h.models.audio_detector;
+        })
+        .catch(function() {});
+
+      // Events (auth-gated)
+      fetch(API_BASE_URL + '/alerts?limit=6', { headers: authHeaders() })
+        .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(events) {
+          var tb = document.getElementById('cc-events-body');
+          updateDetectionPanel(events);
+          if (events.length === 0) {
+            tb.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:1.25rem;color:var(--text-3);font-size:0.72rem;">No incidents. System monitoring.</td></tr>';
+            return;
+          }
+          tb.innerHTML = events.map(function(a) {
+            var t = new Date(a.timestamp).toLocaleTimeString('en-IN', {hour12: false});
+            var bc = a.severity === 'CRITICAL' ? 'danger' : (a.severity === 'HIGH' ? 'danger' : (a.severity === 'WARNING' ? 'warning' : 'safe'));
+            var sc = (a.combined_score * 100).toFixed(0);
+            var st = a.resolved ? '<span style="color:var(--green)">Resolved</span>' : '<span style="color:var(--amber)">Active</span>';
+            return '<tr><td class="mono">' + t + '</td><td><span class="badge badge-' + bc + '">' + a.severity + '</span></td><td class="mono">' + sc + '%</td><td>' + st + '</td></tr>';
+          }).join('');
+        })
+        .catch(function() {
+          document.getElementById('cc-events-body').innerHTML = '<tr><td colspan="4" style="text-align:center;padding:1.25rem;color:var(--text-3);font-size:0.72rem;">Log in to view incidents.</td></tr>';
+        });
+
+      // Detection Analysis panel: derived from real alert data, never hardcoded.
+      function updateDetectionPanel(events) {
+        var el = document.getElementById('cc-detections');
+        if (!el) return;
+        var active = events.filter(function(a) { return !a.resolved; });
+        var row = function(ok, text) {
+          return '<div style="display:flex;align-items:center;gap:0.4rem;padding:0.25rem 0;">' +
+            '<span style="color:' + (ok ? 'var(--green)' : 'var(--red)') + ';font-size:0.68rem;">' + (ok ? '&#10003;' : '&#10007;') + '</span> ' + text + '</div>';
+        };
+        var top = active.slice(0, 3).map(function(a) {
+          return (a.detected_classes && a.detected_classes[0] ? a.detected_classes[0].replace(/_/g, ' ') : a.source) + ' (' + a.severity + ')';
+        });
+        el.innerHTML =
+          row(active.length === 0, active.length === 0 ? 'No active detections' : active.length + ' active detection' + (active.length > 1 ? 's' : '')) +
+          (top.length ? '<div style="padding:0.25rem 0 0.25rem 1.1rem;color:var(--text-3);font-size:0.68rem;">' + top.join('<br>') + '</div>' : '') +
+          row(true, events.length + ' incident' + (events.length === 1 ? '' : 's') + ' in recent history');
+      }
+    }
+  </script>
+  <script src="js/lang.js"></script>
+</body>
+</html>

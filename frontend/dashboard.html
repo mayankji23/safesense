@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - SafeSense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sidebar-overlay"></div>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand"><a href="index.html"><div class="sidebar-brand-icon">S</div><div><div class="sidebar-brand-name" data-lang="brand_name">SAFESENSE</div><div class="sidebar-brand-sub">AI Security System</div></div></a></div>
+      <div class="sidebar-status"><span class="dot"></span> System Operational</div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section"><div class="sidebar-section-label" data-lang="sec_operations">Operations</div>
+          <a href="index.html" class="sidebar-link"><span class="sidebar-link-icon">&#9673;</span> <span data-lang="nav_command">Command Center</span></a>
+          <a href="monitor.html" class="sidebar-link"><span class="sidebar-link-icon">&#9678;</span> <span data-lang="nav_monitor">Live Monitor</span></a>
+          <a href="alerts.html" class="sidebar-link"><span class="sidebar-link-icon">&#9888;</span> <span data-lang="nav_alerts">Alerts</span></a>
+        </div><div class="sidebar-divider"></div>
+        <div class="sidebar-section"><div class="sidebar-section-label" data-lang="sec_analysis">Analysis</div>
+          <a href="upload.html" class="sidebar-link"><span class="sidebar-link-icon">&#8593;</span> <span data-lang="nav_upload">Upload Analysis</span></a>
+          <a href="dashboard.html" class="sidebar-link active"><span class="sidebar-link-icon">&#9635;</span> <span data-lang="nav_dashboard">Dashboard</span></a>
+        </div><div class="sidebar-divider"></div>
+        <div class="sidebar-section"><div class="sidebar-section-label" data-lang="sec_safety">Safety</div>
+          <a href="safety.html" class="sidebar-link"><span class="sidebar-link-icon">&#9830;</span> <span data-lang="nav_safety">Women Safety</span></a>
+          <a href="settings.html" class="sidebar-link"><span class="sidebar-link-icon">&#9881;</span> <span data-lang="nav_settings">Settings</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-footer" id="sidebar-auth-area"></div>
+    </aside>
+
+    <main class="main-area">
+      <div class="topbar">
+        <div class="topbar-left"><button class="mobile-menu-btn" id="mobile-menu-btn">&#9776;</button><span class="topbar-title">SAFESENSE</span><span class="topbar-sep">/</span><span class="topbar-page">DASHBOARD</span></div>
+        <div class="topbar-right"><span id="topbar-clock" class="topbar-clock"></span></div>
+      </div>
+      <div class="main-container">
+
+        <!-- Stats -->
+        <div class="grid-4" style="margin-bottom:0.75rem;">
+          <div class="stat-card"><div class="label">Total Incidents</div><div class="stat-value" id="stat-total-alerts">--</div><div class="stat-sub">All sources</div></div>
+          <div class="stat-card"><div class="label">Active Threats</div><div class="stat-value" id="stat-active-alerts" style="color:var(--red);">--</div><div class="stat-sub">Unresolved</div></div>
+          <div class="stat-card"><div class="label">Critical</div><div class="stat-value" id="stat-critical-alerts" style="color:var(--amber);">--</div><div class="stat-sub">Score &gt; 80%</div></div>
+          <div class="stat-card"><div class="label">Resolved</div><div class="stat-value" id="stat-resolved-alerts" style="color:var(--green);">--</div><div class="stat-sub">Closed</div></div>
+        </div>
+
+        <!-- Confidence Scores -->
+        <div class="grid-3" style="margin-bottom:0.75rem;">
+          <div class="panel"><div class="panel-header"><h3>Video Score</h3><span class="label" id="label-video-model">…</span></div>
+            <div class="panel-body"><div class="stat-value mono" id="stat-avg-video" style="color:var(--accent);margin-bottom:0.3rem;">--</div><div class="progress-bar"><div class="progress-fill" id="bar-avg-video" style="width:0%;"></div></div></div></div>
+          <div class="panel"><div class="panel-header"><h3>Audio Score</h3><span class="label" id="label-audio-model">…</span></div>
+            <div class="panel-body"><div class="stat-value mono" id="stat-avg-audio" style="color:var(--amber);margin-bottom:0.3rem;">--</div><div class="progress-bar"><div class="progress-fill amber" id="bar-avg-audio" style="width:0%;"></div></div></div></div>
+          <div class="panel"><div class="panel-header"><h3>Fusion Score</h3><span class="label">Combined</span></div>
+            <div class="panel-body"><div class="stat-value mono" id="stat-avg-fused" style="color:var(--green);margin-bottom:0.3rem;">--</div><div class="progress-bar" style="height:4px;"><div class="progress-fill green" id="bar-avg-fused" style="width:0%;"></div></div></div></div>
+        </div>
+
+        <!-- Recent Alerts -->
+        <div class="panel">
+          <div class="panel-header"><h3>Recent Incidents</h3><a href="alerts.html" class="btn btn-sm btn-outline">View All</a></div>
+          <div class="panel-body" style="padding:0;">
+            <table class="data-table">
+              <thead><tr><th>ID</th><th>Source</th><th>Severity</th><th>Score</th><th>Classes</th><th>Time</th></tr></thead>
+              <tbody id="dashboard-recent-alerts-body">
+                <tr><td colspan="6" style="text-align:center;padding:1.25rem;color:var(--text-3);font-size:0.72rem;">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    // Sync progress bars with dashboard.js populated values
+    var barObserver = new MutationObserver(function() {
+      var v = document.getElementById('stat-avg-video');
+      var a = document.getElementById('stat-avg-audio');
+      var f = document.getElementById('stat-avg-fused');
+      if (v) { var bv = document.getElementById('bar-avg-video'); if (bv) bv.style.width = v.textContent; }
+      if (a) { var ba = document.getElementById('bar-avg-audio'); if (ba) ba.style.width = a.textContent; }
+      if (f) { var bf = document.getElementById('bar-avg-fused'); if (bf) bf.style.width = f.textContent; }
+    });
+    ['stat-avg-video','stat-avg-audio','stat-avg-fused'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) barObserver.observe(el, {childList: true, characterData: true, subtree: true});
+    });
+  </script>
+  <script src="js/lang.js"></script>
+</body>
+</html>

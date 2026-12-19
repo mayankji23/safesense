@@ -16,6 +16,14 @@ Nitin Pal, and Piyush Singh**.
 > the multimodal fusion engine that combines the two. Evaluation so far is
 > qualitative, on recorded clips. See [Limitations](#limitations--future-work).
 
+**Status:** working student prototype for local/demo use — live stream,
+upload analysis, alerts, and SOS flows run end to end, with graceful
+fallbacks when optional pieces (MongoDB, YAMNet/TensorFlow, SMS provider)
+are not configured. Not a production or certified safety system.
+Architecture details: [ARCHITECTURE.md](ARCHITECTURE.md); contributing:
+[CONTRIBUTING.md](CONTRIBUTING.md); configuration template:
+[.env.example](.env.example).
+
 ## Key features
 
 - **Live monitoring** over WebSocket — browser webcam/mic stream, plus
@@ -132,7 +140,6 @@ safesense/
 │   │   ├── models/            # Alert and user schemas
 │   │   ├── routes/            # auth, alerts, analytics, upload, stream, safety
 │   │   └── services/          # fusion engine, detectors, RTSP, SMS, alerts
-│   ├── models/                # Notes on model weights (weights not committed)
 │   ├── tests/
 │   │   └── test_fusion_engine.py   # 22 unit tests for the fusion engine
 │   ├── requirements.txt       # Core dependencies
@@ -145,7 +152,10 @@ safesense/
 ├── check_env.py               # Environment/detector sanity check
 ├── start_safesense.bat        # Windows one-click launcher
 ├── docker-compose.yml
+├── .env.example               # Configuration template (placeholders only)
 ├── .gitignore
+├── ARCHITECTURE.md            # Components, data flow, fusion maths, limits
+├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
 ```
@@ -200,7 +210,10 @@ docker compose up --build
 ### Configuration (environment variables)
 
 All configuration is via environment variables. Never commit real values —
-set them in your shell or deployment environment.
+set them in your shell or deployment environment. See
+[.env.example](.env.example) for a commented template; note the backend
+reads the process environment directly and does not load a `.env` file by
+itself, so export the variables before starting it.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |

@@ -120,7 +120,11 @@
       if (typeof threatsEl !== 'undefined' && threatsEl) threatsEl.textContent = '0';
     }
 
-    cctvSocket = new WebSocket(CCTV_WS_URL);
+    // The CCTV endpoint requires a logged-in user (the server opens the
+    // camera URL we send), so pass the JWT like stream.js does.
+    const token = localStorage.getItem('safesense_token');
+    const wsUrl = token ? CCTV_WS_URL + '?token=' + encodeURIComponent(token) : CCTV_WS_URL;
+    cctvSocket = new WebSocket(wsUrl);
 
     cctvSocket.onopen = () => {
       // Send start command with camera URL
@@ -142,7 +146,18 @@
       console.error('CCTV WebSocket error:', err);
     };
 
-    cctvSocket.onclose = () => {
+    cctvSocket.onclose = (event) => {
+      // 4401 = server rejected our login token. Retrying with the same
+      // token cannot help — stop and tell the user to log in again.
+      if (event && event.code === 4401) {
+        manualDisconnect = true;
+        setBadge('Login required', 'rgba(239,68,68,0.3)', '#ef4444');
+        connectBtn.style.display = '';
+        disconnectBtn.style.display = 'none';
+        connectBtn.disabled = false;
+        showToast('Session expired — please log in again to use CCTV.', 'error');
+        return;
+      }
       if (!manualDisconnect && lastCameraUrl) {
         scheduleReconnect();
         return;

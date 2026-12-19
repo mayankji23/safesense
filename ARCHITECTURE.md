@@ -221,10 +221,14 @@ severity factor and takes the maximum distress category score.
 - REST routes (alerts, analytics, upload, safety) require
   `Authorization: Bearer <token>` via the `get_current_user` dependency,
   which re-checks the user still exists in the store.
-- The browser stream WebSocket accepts an optional `?token=`; a present
-  but invalid token is rejected (close code 4401), an absent token is
-  allowed for local demo use. The CCTV WebSocket and `GET /api/cameras`
-  currently have no auth check.
+- The browser stream WebSocket accepts an optional token query parameter:
+  a present but invalid token is rejected (close code 4401), an absent
+  token is allowed for local demo use. The CCTV WebSocket **requires** a
+  valid token query parameter (it makes the server open a client-supplied
+  camera URL), and `GET /api/cameras` requires the Bearer header like the
+  other REST routes. Signup always creates a plain `user` — a
+  client-supplied `role` is ignored; admin comes only from the demo seed
+  or direct DB access.
 - Demo seed: with `ALLOW_DEMO_SEED` unset/true (the code default), a
   demo admin and sample alerts are seeded into the **in-memory** store
   at import time. If MongoDB is connected, that seed is not in MongoDB,

@@ -53,3 +53,8 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# Runtime safety store: emergency contacts + SMS config (phone numbers).
+# Created by backend/app/routes/safety.py at runtime — never commit it.
+backend/app/data/
+safety_store.json

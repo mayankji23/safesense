@@ -262,7 +262,9 @@ running. Main routes (all under `/api` unless noted):
 | `GET` / `POST` | `/api/safety/sms-config` | View / update SMS configuration |
 | `POST` | `/api/safety/send-alert` | Send a safety alert SMS |
 
-Most `/api` routes require a JWT (`Authorization: Bearer <token>`).
+All `/api` routes except signup/login and `/health` require a JWT
+(`Authorization: Bearer <token>`); `/ws/cctv` requires the same JWT as a
+`?token=` query parameter. Signup always creates a plain `user` account.
 
 ## Testing
 

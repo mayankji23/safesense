@@ -43,12 +43,17 @@ async def signup(user_in: UserCreate):
     hashed_pwd = get_password_hash(user_in.password)
     now_iso = datetime.now(timezone.utc).isoformat()
 
+    # Role is never taken from the client: public signup always creates a
+    # plain "user". Admin accounts come only from the demo seed or direct
+    # database access — otherwise anyone could self-register as admin.
+    role = "user"
+
     user_dict = {
         "id": user_id,
         "name": user_in.name,
         "email": user_in.email,
         "password_hash": hashed_pwd,
-        "role": user_in.role,
+        "role": role,
         "created_at": now_iso
     }
 
@@ -57,8 +62,8 @@ async def signup(user_in: UserCreate):
     else:
         await db_manager.db.users.insert_one(user_dict)
 
-    user_resp = UserResponse(id=user_id, name=user_in.name, email=user_in.email, role=user_in.role, created_at=now_iso)
-    token = create_access_token({"sub": user_id, "email": user_in.email, "role": user_in.role})
+    user_resp = UserResponse(id=user_id, name=user_in.name, email=user_in.email, role=role, created_at=now_iso)
+    token = create_access_token({"sub": user_id, "email": user_in.email, "role": role})
 
     return TokenResponse(access_token=token, token_type="bearer", user=user_resp)
 

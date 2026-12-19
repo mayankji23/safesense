@@ -6,7 +6,12 @@ class UserBase(BaseModel):
     email: EmailStr
     role: str = "user"
 
-class UserCreate(UserBase):
+class UserCreate(BaseModel):
+    # No `role` field on purpose: the server always assigns "user" at
+    # signup (see routes/auth.py). Accepting a client-supplied role
+    # would let anyone self-register as admin.
+    name: str
+    email: EmailStr
     password: str
 
 class UserLogin(BaseModel):

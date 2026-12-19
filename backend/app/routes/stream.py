@@ -1,4 +1,4 @@
-from fastapi import APIRouter, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect
 import json
 import base64
 import asyncio
@@ -13,6 +13,7 @@ from app.services.fusion_engine import fusion_engine
 from app.services.alert_service import alert_service
 from app.services.sms_alert_service import sms_alert_service
 from app.models.alert import AlertCreate
+from app.routes.auth import get_current_user
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -311,8 +312,25 @@ async def websocket_cctv(websocket: WebSocket):
 
     Client sends JSON: {"action": "start", "url": "rtsp://...", "stream_id": "cam1"}
     Server streams back detection results for each frame.
+
+    Auth is mandatory here (unlike the optional check on /ws/stream):
+    this endpoint makes the server open a client-supplied camera URL,
+    so an unauthenticated caller must not be able to drive it.
+    Browsers cannot set headers on a WebSocket, so the JWT travels as
+    ?token=<jwt> — same pattern as /ws/stream.
     """
     await websocket.accept()
+
+    token = websocket.query_params.get("token")
+    user = None
+    if token:
+        from app.routes.auth import get_user_from_token
+        user = await get_user_from_token(token)
+    if user is None:
+        logger.warning("CCTV WebSocket rejected: missing or invalid token.")
+        await websocket.close(code=4401)
+        return
+
     logger.info("New CCTV WebSocket connection.")
 
     try:
@@ -372,8 +390,8 @@ async def websocket_cctv(websocket: WebSocket):
 
 
 @router.get("/api/cameras")
-async def list_cameras():
-    """List all active camera streams."""
+async def list_cameras(user: dict = Depends(get_current_user)):
+    """List all active camera streams (authenticated users only)."""
     return {
         "cameras": rtsp_manager.get_active_streams(),
         "total": len(rtsp_manager.active_streams)
